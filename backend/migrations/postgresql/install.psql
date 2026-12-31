@@ -1,0 +1,4 @@
+-- psql driver for an empty database. Stop on error and roll back on disconnect.
+\set ON_ERROR_STOP on
+\ir ../001_foundation.sql
+\ir 001_guards.sql

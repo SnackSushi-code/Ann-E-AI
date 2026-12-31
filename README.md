@@ -21,9 +21,8 @@ No credentials, private planning documents, personal conversation data, or secre
 ## Repository map
 
 - `docs/` — public development and high-level architecture notes.
-- `backend/` — backend implementation (to be added after foundational decisions and work packages are approved).
-- `desktop/` — desktop client work (planned).
-- `scripts/` — safe development and maintenance scripts.
+- [Backend](backend/README.md) — local health service, tests and initial schema.
+- [Workforce demo](workforce3d/index.html) — offline simulation of task assignment and questions.
 
 ## Development principles
 
@@ -35,7 +34,7 @@ No credentials, private planning documents, personal conversation data, or secre
 
 ## Getting started
 
-There is no runnable application scaffold yet. See [Development Notes](docs/DEVELOPMENT.md) for workspace and contribution safeguards.
+Follow the [backend setup](backend/README.md) to test a local node on Windows or Ubuntu. The health service needs no credentials. To explore the simulated hierarchy, open `workforce3d/index.html` locally. See [Development Notes](docs/DEVELOPMENT.md) before contributing.
 
 ## License
 

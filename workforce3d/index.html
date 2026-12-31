@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ann-E · Workforce lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#eef4ff;background:#0c1321;font:16px/1.5 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:clamp(16px,4vw,46px)}
+header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+small{color:#89edcf;letter-spacing:.13em;font-weight:600}
+h1{font-size:clamp(26px,4vw,38px);margin:4px 0;letter-spacing:-.04em}
+p{margin:4px 0} .muted{color:#b4c5db}
+#stage{position:relative;isolation:isolate;perspective:750px;overflow:hidden;margin:22px 0;background:radial-gradient(ellipse at center,#223d52,#101c30);border:1px solid #344965;border-radius:18px}
+#stage:before{content:"";position:absolute;inset:0 -30% -50%;transform:rotateX(50deg);z-index:-1;background:linear-gradient(#86ccff22 1px,transparent 1px),linear-gradient(90deg,#86ccff22 1px,transparent 1px);background-size:44px 44px}
+ol{list-style:none;margin:0;padding:22px 10px;display:grid;gap:24px;justify-items:center}
+li{--tone:#94caff;position:relative;display:flex;align-items:center;gap:16px;width:min(330px,100%);padding:12px 16px;border:1px solid var(--tone);border-radius:14px;background:#142235;box-shadow:0 7px 0 #09122099}
+li:first-child{--tone:#ffce8a}li:nth-child(3){--tone:#d1b7ff}li:last-child{--tone:#84e9d1}
+li+li:before{content:"↓";position:absolute;bottom:100%;left:48%;color:#b7d3ea}
+b{color:var(--tone)}i{flex:none;width:40px}
+i:before,i:after{content:"";display:block;margin:auto;background:var(--tone);box-shadow:inset -5px -4px #0003}
+i:before{width:22px;height:22px;border-radius:50%}i:after{margin-top:3px;height:18px;border-radius:16px 16px 5px 5px}
+span{display:block;font-size:14px;color:#c2d4e6}
+footer{background:#182940;border-radius:15px;padding:18px}
+button{font:inherit;font-weight:650;border:0;border-radius:10px;padding:12px 18px;background:#8de8d3;color:#092631;cursor:pointer}
+button:focus-visible{outline:3px solid #ffce8a;outline-offset:4px}
+</style>
+</head>
+<body><main>
+<header><div><small>ANN-E / LOCAL LAB</small><h1>Workforce</h1></div><small>SIMULATED EVENTS</small></header>
+<p class="muted">You retain final authority. This offline demo cannot execute tools or grant approvals.</p>
+<section id="stage" aria-label="Reporting hierarchy">
+<ol>
+<li><i aria-hidden="true"></i><div><b>Ann-E</b><span>Advises you and routes requests</span></div></li>
+<li><i aria-hidden="true"></i><div><b>CEO</b><span>Coordinates departments</span></div></li>
+<li><i aria-hidden="true"></i><div><b>Research manager</b><span>Assigns research tasks</span></div></li>
+<li><i aria-hidden="true"></i><div><b>Worker</b><span id="worker">Idle</span></div></li>
+</ol></section>
+<footer><div aria-live="polite" aria-atomic="true">
+<small>RESEARCH / 01</small>
+<p>Ann-E → CEO → Research manager → Worker</p>
+<p id="state"></p></div><button type="button" id="action">Start simulation</button></footer>
+<p class="muted">Answering a question supplies information only. A consequential action would require a separate owner approval.</p>
+</main>
+<script>
+const steps = [
+ ["Idle","No task assigned.","Assign research"],
+ ["Working","Reviewing sample sources.","Raise hand"],
+ ["✋ Waiting for input","Question: Include archived sources?","Answer yes"],
+ ["Working","Including archived sources. No action authorized.","Finish review"],
+ ["Completed","Sample review ready.","Reset demo"]
+];
+let index = 0;
+const action = document.getElementById("action");
+function render() {
+  const [worker, state, label] = steps[index];
+  document.getElementById("worker").textContent = worker;
+  document.getElementById("state").textContent = state;
+  action.textContent = label;
+}
+action.onclick = () => { index = (index + 1) % steps.length; render(); };
+render();
+</script>
+</body></html>
