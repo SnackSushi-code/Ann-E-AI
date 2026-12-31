@@ -14,7 +14,7 @@ def main():
         }
         raise SystemExit(f"Invalid Ann-E settings ({', '.join(sorted(fields))})") from None
     uvicorn.run(
-        create_app(),
+        create_app(log_level=settings.log_level),
         host=settings.host,
         port=settings.port,
         log_level=settings.log_level.lower(),

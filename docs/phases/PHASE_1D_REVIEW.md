@@ -1,10 +1,8 @@
 # Phase 1D • Review candidate for P1-08
 
-This evidence update supplements the original control register in
-[SECURITY_SPEC.md](../security/SECURITY_SPEC.md). Its pending entries describe
-the earlier baseline. This table records later lab coverage. No row authorizes
-a live capability. Branch CI, independent review of this candidate, integration,
-deployment and owner phase acceptance require separate evidence.
+This historical report describes the candidate integrated in PR #6. See the
+[current control register](../security/SECURITY_SPEC.md) for subsequent reconciliation.
+The reproduced counts below belong to that checkpoint. No row authorizes a live capability.
 
 ## Provenance and reproduction
 
@@ -44,13 +42,9 @@ uvx --offline ruff@0.14.10 format --check anne tests
 
 ## Open risks and decisions
 
-- P1D-M01 remains open. Require trusted source discovery, classification and
-  real destination controls before external data handling.
-- P1D-0506-M01 remains open. Require protected key storage and enforceable
-  OS isolation before live credentials or workers. P1D-0506-L01 and L02 retain
-  caller verification and clock assumptions. L03 has rotation and type tests.
-- P1D-0708-M01 remains open. Require independent stop, durable audit anchors,
-  separate key custody, encrypted backups and clean-host recovery drills.
+The original summary omitted some identity and acceptance items. Use the
+[single findings register](../security/SECURITY_SPEC.md) for all eleven open items,
+including the identity cases. No finding closes on documentation alone.
 - Live model behavior, endpoint authorization, provider fallback and
   cross-node under-failure behavior remain untested. No new provider, policy
   value, budget, retention schedule, recovery target or risk acceptance is set.

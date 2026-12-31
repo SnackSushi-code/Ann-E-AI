@@ -32,7 +32,7 @@ Never commit:
 - Local databases, runtime state, caches, model weights, or machine-specific configuration.
 - Logs that may contain personal data, credentials, or internal paths.
 
-Use `.env.example` for placeholder configuration names only. Keep actual values in a local, untracked `.env` file or an appropriate secrets manager.
+Use `.env.example` for placeholder configuration names only. The launcher reads only ANN_E_ENV, ANN_E_HOST, ANN_E_PORT and ANN_E_LOG_LEVEL from the process environment. It does not load .env. Leave the example model provider, name and API key entries unset. Exporting reserved ANN_E_ names prevents startup. Use synthetic fixtures only.
 
 ## Change workflow
 
@@ -58,4 +58,17 @@ uvx ruff@0.14.10 check anne tests
 uvx ruff@0.14.10 format --check anne tests
 ```
 
-The pinned GitHub action revisions correspond to checkout v4.2.2 and setup-python v5.6.0. Review any replacement commit before updating the workflow. The PostgreSQL container tracks version 16. Its role tests exercise an isolated fixture, not deployed permissions.
+The pinned GitHub action revisions correspond to checkout v6 and setup-python v5.6.0. Review any replacement commit before updating the workflow. The PostgreSQL container tracks version 16. Its role tests exercise an isolated fixture, not deployed permissions.
+
+## Development governance
+
+Apply the [decision register](decisions/DECISIONS.md) and [security register](security/SECURITY_SPEC.md). The owner controls scope, public disclosure, integration, deployment and spending. A question, review result, simulation or successful build cannot grant any of these permissions.
+
+1. Record scope, approved work, parent revision, acceptance checks, data boundary, risks and rollback privately. Keep planning instructions and review archives outside this checkout.
+2. Work on an isolated branch with synthetic data. Separate author, QA, security review and independent technical review. Treat proposed edits from models as untrusted. Do not let the author sign off on their own change.
+3. Test a clean candidate on both systems. Include untracked additions in the reviewed diff. Record exact inputs, outcomes and remaining checks. Review the actual candidate independently after QA. Resolve disagreements and retest corrections. Re-review any changed candidate.
+4. Obtain publication authority before committing or pushing. Allowlist reviewed paths. Check author and committer no-reply identities, full content, metadata and destination. Exclude machine details, private plans, credentials, logs and review artifacts.
+5. Require successful branch checks on the reviewed commit before opening a draft. Verify pull request checks and unchanged base and head. Stop on drift. Obtain separate owner integration authority before merging. Verify the resulting main revision and CI. Sync clean copies by fast-forward and repeat tests.
+6. Document failed checks and rollback. Preserve unrelated work. Use the verified private backup before publication or a reviewed revert after integration. Retest the restored baseline. Review production rollout, access and spend separately.
+
+The [foundation evidence index](phases/phase-01-foundation.md) lists outstanding gates. New evidence supersedes a prior result only within its tested scope.

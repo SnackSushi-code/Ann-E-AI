@@ -1,6 +1,6 @@
 # Foundation security and privacy contract
 
-Scope covers P1D-01 and P1D-02. [Threat model](THREAT_MODEL.md) maps the boundaries. The only live HTTP route is local health. The offline policy in `backend/anne/privacy.py` has no operational callers, provider, persistent store or transport. The browser simulation has no authority. This document describes requirements, not a production security certification.
+Scope covers P1D-01 through P1D-10. The [health diagnostic](LOGGING.md) is separate from the offline privacy harness. [Threat model](THREAT_MODEL.md) maps the boundaries. The only live HTTP route is local health. The offline policy in `backend/anne/privacy.py` has no operational callers, provider, persistent store or transport. The browser simulation has no authority. This document describes requirements, not a production security certification.
 
 ## Classification before use
 
@@ -32,7 +32,7 @@ For public engineering artifacts use an explicit file list. Review generated fil
 
 Run the full backend unittest suite including test_privacy. Exercise all 96 combinations, malformed metadata, mixed batches, explicit decisions and synthetic payload withholding. Repeat on each node. The matrix verifies a policy contract only. Before activating any real sink, independently test a spy adapter receiving zero disallowed calls, approved positive cases, cancellation, policy changes, failover and restart.
 
-Open owner decisions include source attestation, retention periods, approved providers, sanitization criteria, identity recovery and incident response contacts. Until resolved, dependent operations stay disabled. P1D-03 through P1D-10 own implementation and independent evidence. Roll back this additive prototype by removing only its four reviewed files from a disposable copy or reverting the eventual approved commit. No database migration is involved.
+Open owner decisions include source attestation, retention periods, approved providers, sanitization criteria, identity recovery and incident response contacts. Until resolved, dependent operations stay disabled. The control register below separates lab evidence from live verification. Revert integrated changes through reviewed history. No database migration is involved.
 
 ## Source consistency and decision handling
 
@@ -48,11 +48,31 @@ Ownership denotes engineering responsibility. Proposed roles have no privileges.
 |---|---|---|---|---|
 | P1D-01 | Architecture | Threat model T01–T13 drafted | New boundaries require review before activation | Revert design changes and review again |
 | P1D-02 | Privacy | Offline matrix and preview tests | Source completeness unknown. Block persistence and external delivery | Discard preview and keep adapters disabled |
-| P1D-03 | Identity | Pending session and revocation tests | Stale grants. Block protected routes | Revoke and reauthenticate |
-| P1D-04 | Authorization | Pending delegation and replay tests | Reused approvals. Block consequential tools | Invalidate grants and require fresh approval |
-| P1D-05 | Secrets | Pending rotation and redaction tests | Leaks. Block live credentials | Revoke and rotate |
-| P1D-06 | Runtime | Pending isolation and quota tests | Unconfined tools. Block execution | Stop isolated job |
-| P1D-07 | Operations | Partial schema tests. Stop drills pending | Privileged changes. Block unattended actions | Stop and reconcile protected evidence |
-| P1D-08 | Recovery | Restore rehearsal pending | Stale grants. Block operational restores | Isolate restored state and revalidate |
-| P1D-09 | AI safety | Benign content tests pending | Untrusted instructions. Block model-driven tools | Discard context and revoke grants |
-| P1D-10 | Independent review | Consolidated retest pending | Missing evidence. Hold phase closure | Return findings for correction |
+| P1D-03 | Identity | test_authority synthetic sessions and revocation | Stale grants. Block protected routes | Revoke and reauthenticate |
+| P1D-04 | Authorization | test_authority bounded delegation and replay simulation | Reused approvals. Block consequential tools | Invalidate grants and require fresh approval |
+| P1D-05 | Secrets | test_secret_lab dummy rotation and fixed codes | Leaks. Block live credentials | Revoke and rotate |
+| P1D-06 | Runtime | test_runtime_lab simulated limits only | Unconfined tools. Block execution | Stop isolated job |
+| P1D-07 | Operations | test_schema guards and test_recovery_lab simulated stop | Privileged changes. Block unattended actions | Stop and reconcile protected evidence |
+| P1D-08 | Recovery | test_recovery_lab synthetic restore | Stale grants. Block operational restores | Isolate restored state and revalidate |
+| P1D-09 | AI safety | test_content_lab offline source checks | Untrusted instructions. Block model-driven tools | Discard context and revoke grants |
+| P1D-10 | Independent review | test_phase1d and historical review. Full acceptance pending | Missing evidence. Hold phase closure | Return findings for correction |
+
+## Open findings
+
+This is the canonical public register. Five medium and six low items remain open. P1E-M01 tracks this set through acceptance without adding a twelfth finding. Technical leads below are proposed responsibilities only.
+
+| Finding | Severity | Status | Lead | Before enabling or accepting | Evidence needed |
+|---|---|---|---|---|---|
+| P1D-M01 | Medium | OPEN | Privacy | External delivery or real intake | Independently verify complete discovery, classification and destination enforcement with zero disallowed calls. |
+| P1D-0304-M01 | Medium | OPEN | Identity | Protected sessions | Prove real enrollment, recovery custody, revocation and replay protection across restarts and peers. |
+| P1D-0506-M01 | Medium | OPEN | Platform | Live credentials or tools | Verify protected key storage, encryption, host confinement and enforced resource limits. |
+| P1D-0708-M01 | Medium | OPEN | Operations | Unattended execution or restore | Demonstrate independent stop, durable audit, encrypted backup and clean-host recovery with separate keys. |
+| P1D-0910-M01 | Medium | OPEN | QA | Phase 1 acceptance | Reconcile exact revision CI, remaining documentation, technology proofs, decisions and independent evidence. |
+| P1D-0304-L01 | Low | OPEN | Authorization | Tool dispatch | Exercise combined privacy and authority checks at the same boundary. |
+| P1D-0304-L02 | Low | OPEN | Audit | Protected authorization | Verify durable minimal authorization events. Health diagnostics do not qualify. |
+| P1D-0304-L03 | Low | OPEN | QA | Authority integration | Retain permanent tests for parameter counts, string subclasses, Boolean clocks and four-way contention. |
+| P1D-0506-L01 | Low | OPEN | Secrets | Credential broker | Authenticate the actual calling workload and reject unauthorized callers. |
+| P1D-0506-L02 | Low | OPEN | Runtime | Runtime extension | Demonstrate handling of clock regression and resource expiry. |
+| P1D-0910-L01 | Low | OPEN | QA | Content integration | Retain five independent cases covering source and receipt subclasses, memoryview and both short and long digests. |
+
+Keep affected capabilities blocked pending evidence. Record original case, affected revision, reviewer, remediation, independent retest, residual risk and owner disposition privately. A waiver needs explicit scope, compensating controls, expiry and reconsideration. It is distinct from verified closure. Reopen on regression. Critical or high findings require verified remediation or explicit owner risk acceptance before proceeding. Protect sensitive reproduction details. Retain the prior closure of P1D-L01 through P1D-L05 and P1D-0506-L03 unless new evidence warrants reopening.
