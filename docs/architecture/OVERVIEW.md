@@ -25,4 +25,6 @@ This overview intentionally excludes private operational details, credentials, p
 
 ## Implementation status
 
-No application components are claimed to be implemented by this document. Technology selection and implementation sequencing remain subject to proof-of-concept results and owner approval.
+The launcher binds a local FastAPI service to loopback. GET `/health` reports process liveness. The service has no model connection, persistent memory, agent execution or cross-node synchronization. The initial migration runs separately from startup.
+
+The [workforce display](WORKFORCE_3D_SPEC.md) currently uses synthetic events. The planned runtime will keep owner conversations available while scoped tasks proceed independently.
